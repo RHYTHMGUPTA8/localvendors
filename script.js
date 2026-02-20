@@ -21,7 +21,7 @@ const vendors = [
         category: "handmade",
         rating: 4.9,
         location: "1.2 miles away",
-        image: "https://picsum.photos/seed/craft1/400/300.jpg",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiHw55SWLlsuRU_MdM73Oc73XVHXBkd61gbQ&s",
         description: "Local artisans creating unique handmade crafts, pottery, and custom artwork. Each piece is carefully crafted with love and attention to detail.",
         products: ["Pottery", "Jewelry", "Paintings", "Wood Crafts", "Textiles"],
         contact: {
@@ -618,3 +618,4 @@ style.textContent = `
     }
 `;
 document.head.appendChild(style);
+
