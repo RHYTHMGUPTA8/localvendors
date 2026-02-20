@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalMart - Local Vendor Marketplace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="bg-particle"></div>
+        <div class="bg-particle"></div>
+        <div class="bg-particle"></div>
+        <div class="bg-particle"></div>
+        <div class="bg-particle"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>LocalMart</h2>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#vendors" class="nav-link">Vendors</a></li>
+                <li><a href="#categories" class="nav-link">Categories</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li>
+                    <button class="theme-toggle" id="themeToggle">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                </li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="glass-card hero-card">
+                <h1 class="hero-title">Support Local. Shop Smart.</h1>
+                <p class="hero-subtitle">Discover amazing local vendors in your community. From fresh produce to handmade crafts, find it all at LocalMart.</p>
+                <button class="cta-button" onclick="scrollToSection('vendors')">
+                    Explore Vendors
+                    <span class="button-arrow">→</span>
+                </button>
+            </div>
+        </div>
+        <div class="hero-bg-overlay"></div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="categories-grid">
+                <div class="category-card glass-card" data-category="produce">
+                    <div class="category-icon">🥬</div>
+                    <h3>Fresh Produce</h3>
+                    <p>Farm-fresh fruits and vegetables</p>
+                </div>
+                <div class="category-card glass-card" data-category="handmade">
+                    <div class="category-icon">🎨</div>
+                    <h3>Handmade Crafts</h3>
+                    <p>Unique artisanal creations</p>
+                </div>
+                <div class="category-card glass-card" data-category="clothing">
+                    <div class="category-icon">👕</div>
+                    <h3>Clothing</h3>
+                    <p>Local fashion and apparel</p>
+                </div>
+                <div class="category-card glass-card" data-category="food">
+                    <div class="category-icon">🍔</div>
+                    <h3>Street Food</h3>
+                    <p>Delicious local cuisine</p>
+                </div>
+                <div class="category-card glass-card" data-category="electronics">
+                    <div class="category-icon">💻</div>
+                    <h3>Electronics</h3>
+                    <p>Tech gadgets and accessories</p>
+                </div>
+                <div class="category-card glass-card" data-category="services">
+                    <div class="category-icon">🔧</div>
+                    <h3>Services</h3>
+                    <p>Professional local services</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vendors Section -->
+    <section class="vendors" id="vendors">
+        <div class="container">
+            <h2 class="section-title">Featured Vendors</h2>
+            
+            <!-- Search and Filter -->
+            <div class="vendor-controls glass-card">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search vendors...">
+                    <button class="search-btn">🔍</button>
+                </div>
+                <div class="filter-controls">
+                    <select id="categoryFilter" class="filter-select">
+                        <option value="all">All Categories</option>
+                        <option value="produce">Fresh Produce</option>
+                        <option value="handmade">Handmade Crafts</option>
+                        <option value="clothing">Clothing</option>
+                        <option value="food">Street Food</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="services">Services</option>
+                    </select>
+                    <select id="sortFilter" class="filter-select">
+                        <option value="rating">Sort by Rating</option>
+                        <option value="name">Sort by Name</option>
+                        <option value="location">Sort by Location</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Vendors Grid -->
+            <div class="vendors-grid" id="vendorsGrid">
+                <!-- Vendor cards will be dynamically generated -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content glass-card">
+                <h2 class="section-title">About LocalMart</h2>
+                <p>LocalMart is your gateway to discovering and supporting local businesses in your community. We connect you with talented vendors, farmers, artisans, and service providers who make your neighborhood special.</p>
+                <p>By shopping local, you're not just getting quality products and services – you're investing in your community, supporting local jobs, and helping create a more sustainable future.</p>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <h3>500+</h3>
+                        <p>Local Vendors</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>10K+</h3>
+                        <p>Happy Customers</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>50+</h3>
+                        <p>Categories</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card glass-card">
+                    <div class="testimonial-header">
+                        <img src="https://picsum.photos/seed/customer1/60/60.jpg" alt="Customer" class="customer-avatar">
+                        <div class="customer-info">
+                            <h4>Sarah Johnson</h4>
+                            <div class="rating">★★★★★</div>
+                        </div>
+                    </div>
+                    <p>"LocalMart helped me discover amazing local vendors I never knew existed. The quality is outstanding!"</p>
+                </div>
+                <div class="testimonial-card glass-card">
+                    <div class="testimonial-header">
+                        <img src="https://picsum.photos/seed/customer2/60/60.jpg" alt="Customer" class="customer-avatar">
+                        <div class="customer-info">
+                            <h4>Mike Chen</h4>
+                            <div class="rating">★★★★★</div>
+                        </div>
+                    </div>
+                    <p>"As a small business owner, LocalMart has been incredible for reaching local customers. Highly recommend!"</p>
+                </div>
+                <div class="testimonial-card glass-card">
+                    <div class="testimonial-header">
+                        <img src="https://picsum.photos/seed/customer3/60/60.jpg" alt="Customer" class="customer-avatar">
+                        <div class="customer-info">
+                            <h4>Emily Davis</h4>
+                            <div class="rating">★★★★★</div>
+                        </div>
+                    </div>
+                    <p>"Love supporting local businesses! The platform is easy to use and the vendors are amazing."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get in Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info glass-card">
+                    <h3>Connect With Us</h3>
+                    <p>Have questions? Want to become a vendor? We'd love to hear from you!</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <span class="contact-icon">📧</span>
+                            <span>hello@localmart.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">📱</span>
+                            <span>+1 (555) 123-4567</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">📍</span>
+                            <span>123 Main Street, Your City</span>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form glass-card" id="contactForm">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" placeholder="Your Message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        Send Message
+                        <span class="button-arrow">→</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LocalMart</h3>
+                    <p>Supporting local businesses, one click at a time.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#vendors">Vendors</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">📘</a>
+                        <a href="#" class="social-icon">🐦</a>
+                        <a href="#" class="social-icon">📷</a>
+                        <a href="#" class="social-icon">💼</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LocalMart. All rights reserved. Made with ❤️ for local businesses.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Vendor Details Modal -->
+    <div class="modal" id="vendorModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content glass-card">
+            <button class="modal-close" id="modalClose">×</button>
+            <div class="modal-body" id="modalBody">
+                <!-- Modal content will be dynamically generated -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
